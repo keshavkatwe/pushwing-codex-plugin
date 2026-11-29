@@ -5080,6 +5080,43 @@
         "idempotentHint": false,
         "openWorldHint": false
       }
+    },
+    {
+      "name": "pushwing_rename_workspace_episode",
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "episode_id": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+          },
+          "expectedTitle": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          }
+        },
+        "required": [
+          "episode_id",
+          "expectedTitle",
+          "title"
+        ]
+      },
+      "title": "Rename a saved post",
+      "description": "Use this to change a saved workspace post title shown in the dashboard. Use episode_id and expectedTitle from get_workspace_episode, and title for the new name. This edits only the workspace listing. Revisions, reviews, files, schedules and published provider titles are unaffected.",
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
     }
   ]
 }

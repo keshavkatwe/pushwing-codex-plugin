@@ -96,7 +96,7 @@ def main():
     # No credentials or user config are copied into either temporary client profile.
     env = {k:v for k,v in os.environ.items() if not k.startswith(('OPENAI_', 'ANTHROPIC_', 'CLAUDE_', 'CODEX_')) and k != 'CLAUDECODE'}
     # Freeze the legacy-format regression at the original 0.14.2 catalog.
-    legacy_expected = [n for n in expected if n != 'pushwing_delete_workspace_brand']
+    legacy_expected = [n for n in expected if n not in ('pushwing_delete_workspace_brand', 'pushwing_rename_workspace_episode')]
     for legacy_control, page_size in ((True, 100), (False, 35), (False, 100)):
         with tempfile.TemporaryDirectory(prefix='pushwing-discovery-') as folder, Fixture(legacy_expected if legacy_control else expected, page_size, catalog=[t for t in snapshot['tools'] if not legacy_control or t['name'] in legacy_expected], instructions=snapshot['instructions']) as fixture:
             temporary = Path(folder)

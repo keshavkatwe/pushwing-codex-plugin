@@ -165,14 +165,13 @@ discovery; they do not establish that a desktop installation exposes every tool.
 ## Tool discovery troubleshooting
 
 The plugin package supplies nine workflows and declares the hosted MCP connection;
-the live service supplies the tools. Their versions are independent. The current
-MCP 0.15.0 catalog contains **98 tools**, including publishing preview, brand save, brand deletion
+the live service supplies the tools. Their versions are independent. The prepared
+MCP 0.16.0 catalog contains **99 tools**, including publishing preview, brand save, brand deletion, post rename
 and 56 YouTube tools.
 
 Plugin versions before 0.2.2 used the Agent Plugins manifest, which makes Codex
 silently hide tools once its schema budget is exhausted. Version 0.2.2 uses the
-native Codex manifest; a fresh Codex CLI check against production exposes all
-98 tools. The custom MCP connection can serve as a fallback. Verify the inventory
+native Codex manifest. The local discovery fixture checks all 99 prepared tools. The custom MCP connection can serve as a fallback. Verify the inventory
 in a fresh desktop chat separately after updating.
 Check the actual host tool inventory after installation; a server count, package
 validation or reinstall alone does not prove model-facing availability. The

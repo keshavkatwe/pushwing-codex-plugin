@@ -14,7 +14,23 @@ For a deletion request, use **Delete a brand** below and skip the setup steps.
 3. If selecting exact accounts, call `pushwing_list_connections`. Match provider plus handle/name and use the returned `connection_id` as `connectionId` inside each preference. Never select the first account. Set only documented compatible default post types, language and guidance. Size follows the post type with an optional per-post override. Keep any stored legacy defaultLayout unchanged; do not offer it as a new channel setting. Account preferences are planning hints, not authorization to post or a recurring schedule.
 4. If asked to add/change a playbook, preserve existing skill UUIDs and unrelated entries in `skills`; give a new playbook a new stable UUID. Store concise brand-specific steps, deliverables and review gates. A host-side SKILL.md/HyperFrames package remains installed and executed by the AI client; saving its name or a local path does not install or run it.
 5. Call `pushwing_save_workspace_brand`. Creation requires `name`, `context` and `skills` (empty context/list allowed), plus known structured fields. Updates use `brand_id`, the latest `expectedVersion`, and only changed fields. Section fields merge; supplied lists replace, including the entire channelPreferences or skills list. Preserve unrelated entries when editing a list; [] clears only when requested. An omitted brandKit remains intact for older clients.
-6. Reload with `pushwing_get_workspace_brand` and report the saved version, filled sections, unresolved details and next useful action. Brand edits leave old content snapshots and approval records unchanged. Do not adopt this context into existing content as part of brand setup.
+6. After setup or an update, run the dashboard field check below. Reload with `pushwing_get_workspace_brand` and report the saved version, filled sections, unresolved details and next useful action. Brand edits leave old content snapshots and approval records unchanged. Do not adopt this context into existing content as part of brand setup.
+
+## Check every dashboard field
+
+For setup, update and read-only inspection, use the brand returned by `pushwing_get_workspace_brand`. Check the saved values individually, including after a successful save. A section can contain both filled and empty fields. Use this inventory without requesting a screenshot.
+
+| Dashboard section | Fields to check |
+| --- | --- |
+| About the channel (`brandKit.about`) | Purpose, Audience, Topics, Language |
+| Voice (`brandKit.voice`) | Tone, Writing rules, Pronunciation, Examples |
+| Visual identity (`brandKit.visualIdentity`) | Logos (`logoReferences`), Colours (`colors`), Fonts, Style references |
+| Additional guidance | Original top-level `context` |
+| Channel preferences | Each saved Account, Default post type, Language and Channel guidance. If there are no entries, report Channel preferences as empty. Resolve account availability via `pushwing_list_connections` before claiming a connection is missing. |
+
+For supported fields, treat absent values, null, whitespace-only text and lists without a nonblank entry as empty. If the client cannot read the structured kit, report it as unavailable to verify. Playbooks live in their own tab. Guidance or examples saved there do not fill a kit field.
+
+Report the brand and saved version, summarize the filled fields, and name **every empty field** with its section or account. If all fields have values, say so. Identify optional blanks and any specific input needed. On a setup or update request, use supported details from supplied or approved references before reporting the remaining gaps. Leave unsupported values empty and offer proposed values as suggestions. Inspection alone is read-only.
 
 ## Delete a brand
 

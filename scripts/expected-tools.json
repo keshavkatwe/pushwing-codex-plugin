@@ -1,5 +1,5 @@
 {
-  "serverVersion": "0.15.0",
+  "serverVersion": "0.16.0",
   "tools": [
     "pushwing_add_workspace_note",
     "pushwing_cancel_publish_job",
@@ -36,6 +36,7 @@
     "pushwing_list_workspace_brands",
     "pushwing_prepare_publish_preview",
     "pushwing_record_workspace_review",
+    "pushwing_rename_workspace_episode",
     "pushwing_save_workspace_brand",
     "pushwing_save_workspace_revision",
     "pushwing_set_workspace_episode_channel",

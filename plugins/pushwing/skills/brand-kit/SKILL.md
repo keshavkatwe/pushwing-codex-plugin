@@ -1,5 +1,5 @@
 ---
-name: brand-setup
+name: brand-kit
 description: "Create, inspect, update or delete a saved Pushwing brand, maintain its structured brand kit, set exact-account preferences, or manage reusable playbooks. Use for brand-level changes, including permanent deletion of the brand and all saved content inside it."
 ---
 

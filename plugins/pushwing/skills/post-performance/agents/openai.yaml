@@ -1,0 +1,4 @@
+interface:
+  display_name: "Pushwing: Post performance"
+  short_description: "Review account performance"
+  default_prompt: "Use $pushwing:post-performance to review account performance."

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Pushwing: Channels"
+  short_description: "Check accounts and limits"
+  default_prompt: "Use $pushwing:channels to check accounts and limits."

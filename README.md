@@ -28,7 +28,7 @@ Pushwing service.
 - **Publish** videos, Shorts, Reels, images, Stories and carousels.
 - **Schedule** a release and check that its media stays valid until publication.
 - **Track** uploads, processing, queued jobs and failures.
-- **Report** available views, likes, comments and other supported metrics.
+- **Post performance** available views, likes, comments and other supported metrics.
 
 ## Quick start
 
@@ -51,9 +51,9 @@ Sign in when your client prompts you to connect Pushwing. Link YouTube or Instag
 at [app.pushwing.com/connections](https://app.pushwing.com/connections).
 Registration may be waitlisted, and provider permissions and quotas apply.
 
-### 3. Start with setup
+### 3. Check your accounts
 
-Start a new chat and run `$pushwing:setup`, or choose **Setup** from the
+Start a new chat and run `$pushwing:channels`, or choose **Channels** from the
 skill picker. Try these requests:
 
 > Which accounts do I have connected, and what are my publishing limits?
@@ -66,15 +66,15 @@ skill picker. Try these requests:
 
 | Workflow | Command | What it does |
 | --- | --- | --- |
-| **Setup** | `$pushwing:setup` | Check accounts, permissions and publishing limits |
-| **Brand setup** | `$pushwing:brand-setup` | Save channel identity, kit and playbooks |
+| **Channels** | `$pushwing:channels` | Check accounts, permissions and publishing limits |
+| **Brand kit** | `$pushwing:brand-kit` | Save channel identity, kit and playbooks |
 | **New post** | `$pushwing:new-post` | Create a draft for a brand, account and post type |
 | **Continue post** | `$pushwing:continue-post` | Resume, revise and save a handoff |
 | **Review post** | `$pushwing:review-post` | Inspect work and record separate review decisions |
 | **Publish** | `$pushwing:publish` | Upload or publish selected media now |
 | **Schedule** | `$pushwing:schedule` | Plan a release or change an existing schedule |
 | **Status** | `$pushwing:status` | Inspect jobs, processing and visibility |
-| **Report** | `$pushwing:report` | Summarize available statistics and insights |
+| **Post performance** | `$pushwing:post-performance` | Summarize available statistics and insights |
 
 ## You're in control
 
@@ -181,7 +181,7 @@ discovery checker and the distinction between automated CLI and desktop acceptan
 
 ## Brand deletion from plugin 0.3.0
 
-Use the existing `brand-setup` workflow to delete a saved brand and all content
+Use the existing `brand-kit` workflow to delete a saved brand and all content
 inside it. It requires MCP 0.15.0 and `pushwing_delete_workspace_brand`: select
 the exact brand, inspect its deletion preview and explicitly approve it before
 execution. The brand kit, playbooks, content, revisions, notes and reviews are

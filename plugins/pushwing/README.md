@@ -7,15 +7,15 @@ publication affect real accounts. Registration may be waitlisted.
 
 | Workflow | Codex skill |
 | --- | --- |
-| Setup and readiness | `$pushwing:setup` |
-| Saved brand setup | `$pushwing:brand-setup` |
+| Channels | `$pushwing:channels` |
+| Brand kit | `$pushwing:brand-kit` |
 | New saved draft | `$pushwing:new-post` |
 | Resume, revise and hand off | `$pushwing:continue-post` |
 | Separate content reviews | `$pushwing:review-post` |
 | Immediate publishing | `$pushwing:publish` |
 | Future publication | `$pushwing:schedule` |
 | Job and visibility checks | `$pushwing:status` |
-| Performance report | `$pushwing:report` |
+| Post performance | `$pushwing:post-performance` |
 
 Use the host's skill picker when available. Connect the bundled server and complete
 OAuth when prompted. Provider account linking and permission repair happen at
@@ -90,7 +90,7 @@ discovery checker and the distinction between automated CLI and desktop acceptan
 
 ## Brand deletion from plugin 0.3.0
 
-Use the existing `brand-setup` workflow to delete a saved brand and all content
+Use the existing `brand-kit` workflow to delete a saved brand and all content
 inside it. It requires MCP 0.15.0 and `pushwing_delete_workspace_brand`: select
 the exact brand, inspect its deletion preview and explicitly approve it before
 execution. The brand kit, playbooks, content, revisions, notes and reviews are

@@ -95,3 +95,7 @@ source availability and MCP Registry publication.
 ## Plugin 0.3.1: single publishing preview and scoped approval
 
 The publishing widget is the single media/caption/schedule preview. Its valid Approve schedule click confirms the exact schedule and submits through the original publishing tool without another confirmation question. Normal host approval checks remain; rejections are explained without alternate routes or keyword workarounds. Plain text fallback remains available when the widget cannot render or the user requests it. Source changes only; installation, server deployment and native-host acceptance remain separate.
+
+## 0.4.0 skill renames
+
+After updating the plugin, replace `$pushwing:setup` with `$pushwing:channels`, `$pushwing:brand-setup` with `$pushwing:brand-kit`, and `$pushwing:report` with `$pushwing:post-performance` in saved prompts. Earlier plugin versions use the original names.

@@ -75,7 +75,7 @@ trust_level = "trusted"
     env['CODEX_HOME'] = str(home)
     run(['codex', 'plugin', 'marketplace', 'add', str(marketplace), '--json'], temporary, env)
     run(['codex', 'plugin', 'add', 'pushwing@pushwing-plugins', '--json'], temporary, env)
-    run(['codex', 'exec', '--ephemeral', '--skip-git-repo-check', '--json', '-C', str(temporary), '$pushwing:setup — print the callable Pushwing marketplace tool inventory using functions.exec. Do not execute any MCP tools.'], temporary, env)
+    run(['codex', 'exec', '--ephemeral', '--skip-git-repo-check', '--json', '-C', str(temporary), '$pushwing:channels — print the callable Pushwing marketplace tool inventory using functions.exec. Do not execute any MCP tools.'], temporary, env)
     for request in fixture.model_requests:
         for item in request['body'].get('input', []):
             if item.get('type') == 'custom_tool_call_output':

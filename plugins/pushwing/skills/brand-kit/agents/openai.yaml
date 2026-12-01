@@ -1,0 +1,4 @@
+interface:
+  display_name: "Pushwing: Brand kit"
+  short_description: "Set up, update or delete a saved brand"
+  default_prompt: "Use $pushwing:brand-kit to set up a brand from my existing context."

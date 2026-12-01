@@ -1,6 +1,6 @@
 {
   "name": "pushwing",
-  "version": "0.3.2",
+  "version": "0.4.0",
   "description": "Set up saved brand context, create and review posts, then publish, schedule and report on your own YouTube and Instagram accounts.",
   "author": {
     "name": "Pushwing",
@@ -45,7 +45,7 @@
   },
   "extensions": {
     "com.openai": {
-      "onboardingSkill": "./skills/setup/SKILL.md"
+      "onboardingSkill": "./skills/channels/SKILL.md"
     }
   }
 }

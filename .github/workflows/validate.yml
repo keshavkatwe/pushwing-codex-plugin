@@ -24,8 +24,8 @@ jobs:
 
           root = Path.cwd()
           plugin = root / 'plugins/pushwing'
-          publishing_skills = {'setup', 'publish', 'schedule', 'status', 'report'}
-          skills = publishing_skills | {'brand-setup', 'new-post', 'continue-post', 'review-post'}
+          publishing_skills = {'channels', 'publish', 'schedule', 'status', 'post-performance'}
+          skills = publishing_skills | {'brand-kit', 'new-post', 'continue-post', 'review-post'}
           manifest = json.loads((plugin / '.codex-plugin/plugin.json').read_text())
           assert not (plugin / 'plugin.json').exists()
           assert manifest['skills'] == './skills'
@@ -36,7 +36,7 @@ jobs:
           assert re.fullmatch(r'(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)', manifest['version'])
           host = manifest['extensions']['com.openai']
           assert not manifest.get('apps') and not host.get('apps')
-          assert host['onboardingSkill'] == './skills/setup/SKILL.md'
+          assert host['onboardingSkill'] == './skills/channels/SKILL.md'
           assert 0 < len(manifest['interface']['shortDescription']) <= 30
           for key in ('logo', 'composerIcon'):
               asset = (plugin / manifest['interface'][key]).resolve()

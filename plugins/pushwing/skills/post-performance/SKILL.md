@@ -1,5 +1,5 @@
 ---
-name: report
+name: post-performance
 description: "Summarize performance of the user's own connected YouTube videos or Instagram posts, including recent statistics and available non-monetary analytics. Use for channel/post performance questions, not publishing or scraping third-party accounts."
 ---
 

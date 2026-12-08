@@ -79,8 +79,7 @@ skill picker. Try these requests:
 ## You're in control
 
 Setup, status and reports are read-only. Publishing requires your request and a
-resolved destination. Public publication uses a server preview and waits for your
-approval; a requested private YouTube upload can execute without a server preview.
+resolved destination. On supported catalogs, both public publication and private YouTube uploads use a server preview and wait for your approval.
 Installing the plugin does not authorize posting.
 
 The plugin connects to `https://mcp.pushwing.com/mcp` with host-managed OAuth.
@@ -98,7 +97,7 @@ and [terms](https://pushwing.com/terms) for service-side handling.
 ## Codex marketplace compatibility
 
 Plugin 0.3.0 retains one native Codex package in `plugins/pushwing/`, with its
-manifest at `.codex-plugin/plugin.json`. It preserves all 98 tool schemas, the
+manifest at `.codex-plugin/plugin.json`. The native package passes the controlled 98-tool baseline and preserves the
 existing OAuth connection and all nine workflows. No build step is needed.
 
 Codex currently applies a shared 64,000-byte schema budget and an 8,000-byte
@@ -150,7 +149,7 @@ If they are missing, the skill explains the missing capability and leaves any
 draft unsaved. Refresh the tool catalog after the server rollout; normal plugin
 updates do not require OAuth reconnection.
 
-A brand stores channel identity, structured guidance and reusable playbooks.
+A brand stores channel identity, structured guidance, reusable playbooks and assets such as logos, fonts and music.
 Content supports image, carousel, reel, story, video and short, with an exact
 intended account and independent layout. Existing revisions retain pinned context;
 new brand guidance is adopted only when explicitly chosen. Save-progress notes
@@ -171,7 +170,7 @@ and 56 YouTube tools.
 
 Plugin versions before 0.2.2 used the Agent Plugins manifest, which makes Codex
 silently hide tools once its schema budget is exhausted. Version 0.2.2 uses the
-native Codex manifest. The local discovery fixture checks all 99 prepared tools. The custom MCP connection can serve as a fallback. Verify the inventory
+native Codex manifest. The 99-tool fixture is a historical MCP 0.16 baseline. MCP 0.18.0 registers 100 tools in source. Check the deployed catalog in a fresh client. The custom MCP connection can serve as a fallback. Verify the inventory
 in a fresh desktop chat separately after updating.
 Check the actual host tool inventory after installation; a server count, package
 validation or reinstall alone does not prove model-facing availability. The

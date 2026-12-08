@@ -99,3 +99,7 @@ The publishing widget is the single media/caption/schedule preview. Its valid Ap
 ## 0.4.0 skill renames
 
 After updating the plugin, replace `$pushwing:setup` with `$pushwing:channels`, `$pushwing:brand-setup` with `$pushwing:brand-kit`, and `$pushwing:report` with `$pushwing:post-performance` in saved prompts. Earlier plugin versions use the original names.
+
+## Plugin 0.4.1
+
+The listing describes the cross-chat workflow and uses the gradient brand mark. Brand kit can upload reusable assets on MCP 0.18.0. New posts can pin the exact brand version and continuing posts can resolve the files pinned to a saved revision. The review plans use current allowance and preview tools. Verify live authenticated discovery and run reviewer cases separately.

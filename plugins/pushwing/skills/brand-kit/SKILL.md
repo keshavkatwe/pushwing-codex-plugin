@@ -1,6 +1,6 @@
 ---
 name: brand-kit
-description: "Create, inspect, update or delete a saved Pushwing brand, maintain its structured brand kit, set exact-account preferences, or manage reusable playbooks. Use for brand-level changes, including permanent deletion of the brand and all saved content inside it."
+description: "Create, inspect, update or delete a saved Pushwing brand, maintain its structured brand kit, set exact-account preferences, or manage reusable playbooks and upload brand assets. Use for brand-level changes, including permanent deletion of the brand and all saved content inside it."
 ---
 
 # Manage a brand
@@ -15,6 +15,10 @@ For a deletion request, use **Delete a brand** below and skip the setup steps.
 4. If asked to add/change a playbook, preserve existing skill UUIDs and unrelated entries in `skills`; give a new playbook a new stable UUID. Store concise brand-specific steps, deliverables and review gates. A host-side SKILL.md/HyperFrames package remains installed and executed by the AI client; saving its name or a local path does not install or run it.
 5. Call `pushwing_save_workspace_brand`. Creation requires `name`, `context` and `skills` (empty context/list allowed), plus known structured fields. Updates use `brand_id`, the latest `expectedVersion`, and only changed fields. Section fields merge; supplied lists replace, including the entire channelPreferences or skills list. Preserve unrelated entries when editing a list; [] clears only when requested. An omitted brandKit remains intact for older clients.
 6. After setup or an update, run the dashboard field check below. Reload with `pushwing_get_workspace_brand` and report the saved version, filled sections, unresolved details and next useful action. Brand edits leave old content snapshots and approval records unchanged. Do not adopt this context into existing content as part of brand setup.
+
+## Upload a reusable brand asset
+
+When the user asks to save a file to the brand's Assets tab, resolve the owned brand and discover `pushwing_upload_brand_asset`. Call it with `brand_id` and `request.action=start`, using the actual file's MIME type and size in bytes. PUT the raw file bytes to the returned upload URL with its required headers. Call the same tool with `request.action=complete`, the returned `upload_token`, original filename as `name`, and the intended asset `role` from the live schema. Verify the returned asset and brand. On a version conflict, retry completion with the same token. Keep the token and upload URL out of chat. This upload saves a reusable brand file independently of publishing media staging. If the tool or raw file transfer is unavailable, leave the file explicitly unsaved.
 
 ## Check every dashboard field
 
